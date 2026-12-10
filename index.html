@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo funciona el prototipo</title>
+<meta name="description" content="Ilustración interactiva y animada de cómo funcionaría el prototipo de aprovechamiento de residuos orgánicos en La Galería de Manizales: del puesto al acopio, el pesaje, el compostaje y las huertas.">
+<style>
+:root{
+  --bg:#f3efe6; --surface:#fffdf7; --ink:#1e2b23; --muted:#5b6a60; --line:#d8d2c2;
+  --accent:#2e7040; --accent2:#c9772b; --soft:#e2eddc;
+  --sky1:#dff0f2; --sky2:#f7efd9; --hill:#a9c993; --hill2:#7fb07a; --ground:#cdb98f; --ground2:#b9a279;
+  --display:'Fraunces',Georgia,serif; --body:'Source Sans 3',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#131a16; --surface:#1b241f; --ink:#e8efe8; --muted:#9db0a2; --line:#30403a;
+  --accent:#7fc58f; --accent2:#e3a063; --soft:#25382b;
+  --sky1:#1f3340; --sky2:#3a3a45; --hill:#2f5238; --hill2:#254530; --ground:#4d4332; --ground2:#3f3628; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#131a16; --surface:#1b241f; --ink:#e8efe8; --muted:#9db0a2; --line:#30403a;
+  --accent:#7fc58f; --accent2:#e3a063; --soft:#25382b;
+  --sky1:#1f3340; --sky2:#3a3a45; --hill:#2f5238; --hill2:#254530; --ground:#4d4332; --ground2:#3f3628; color-scheme:dark;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.15;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Source+Sans+3:wght@400;600;700&display=swap">
+</head>
+<body>
+<style>
+.wrap{max-width:1100px;margin:0 auto;padding:22px 16px 56px}
+header h1{font-size:clamp(1.7rem,4vw,2.5rem)}
+header p{color:var(--muted);max-width:66ch;margin:8px 0 0}
+.stage{margin-top:20px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.stage svg{display:block;width:100%;height:auto}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:12px 14px;border-top:1px solid var(--line)}
+.bar button{font:inherit;font-weight:700;border:0;background:var(--accent);color:var(--surface);padding:9px 18px;border-radius:999px;cursor:pointer}
+.bar button:focus-visible,.tab:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.bar label{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.92rem}
+.bar input{accent-color:var(--accent)}
+.count{margin-left:auto;display:flex;gap:18px;font-variant-numeric:tabular-nums;font-size:.95rem}
+.count b{color:var(--accent);font-size:1.15rem}
+.note{color:var(--muted);font-size:.85rem;padding:0 14px 12px}
+</style>
+<div class="wrap">
+<header>
+  <h1>Cómo funciona el prototipo</h1>
+  <p>Del puesto de La Galería al abono en la huerta. Dale a reproducir y toca cada lugar del dibujo para ver qué pasa ahí.</p>
+</header>
+
+<section class="stage" aria-label="Ilustración animada de la ruta">
+<svg id="scene" viewBox="0 0 1000 470" role="img" aria-label="Dibujo de la ruta de cinco etapas: puesto, acopio, pesaje, compostaje y huerta">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient>
+    <pattern id="stripes" width="24" height="10" patternUnits="userSpaceOnUse"><rect width="12" height="10" fill="#d9533f"/><rect x="12" width="12" height="10" fill="#fff6e5"/></pattern>
+    <pattern id="stripes2" width="24" height="10" patternUnits="userSpaceOnUse"><rect width="12" height="10" fill="#3f8f5b"/><rect x="12" width="12" height="10" fill="#fff6e5"/></pattern>
+  </defs>
+  <rect width="1000" height="470" fill="url(#sky)"/>
+  <circle cx="900" cy="62" r="30" fill="#f5c451" opacity=".9"><animate attributeName="r" values="30;33;30" dur="6s" repeatCount="indefinite"/></circle>
+  <g opacity=".75" fill="#fff"><ellipse cx="170" cy="70" rx="46" ry="14"/><ellipse cx="205" cy="62" rx="30" ry="12"/><ellipse cx="620" cy="48" rx="50" ry="14"/><ellipse cx="660" cy="42" rx="30" ry="11"/></g>
+  <path d="M0 270 Q150 190 300 250 T600 235 T1000 240 L1000 470 L0 470Z" fill="var(--hill)"/>
+  <path d="M0 310 Q200 250 380 295 T760 285 T1000 300 L1000 470 L0 470Z" fill="var(--hill2)"/>
+  <rect y="392" width="1000" height="78" fill="var(--ground)"/>
+  <rect y="392" width="1000" height="8" fill="var(--ground2)"/>
+  <g stroke="var(--ground2)" stroke-width="3" stroke-dasharray="22 18" opacity=".7"><line x1="0" y1="430" x2="1000" y2="430"/></g>
+
+  <!-- 1 PUESTO -->
+  <g class="st" data-i="0" tabindex="0" role="button" aria-label="Etapa 1: separación en el puesto" style="cursor:pointer">
+    <rect x="30" y="250" width="180" height="142" fill="rgba(0,0,0,0)"/>
+    <rect x="50" y="250" width="8" height="142" fill="#8a6a45"/><rect x="182" y="250" width="8" height="142" fill="#8a6a45"/>
+    <path d="M40 250 L200 250 L212 290 L28 290Z" fill="url(#stripes)"/>
+    <rect x="58" y="330" width="124" height="62" rx="4" fill="#b98b55"/>
+    <rect x="58" y="330" width="124" height="10" fill="#9a7140"/>
+    <circle cx="82" cy="322" r="11" fill="#e9573f"/><circle cx="104" cy="324" r="10" fill="#f2a33a"/><circle cx="126" cy="322" r="11" fill="#e9573f"/><circle cx="148" cy="324" r="10" fill="#8cc25a"/>
+    <rect x="156" y="354" width="38" height="38" rx="5" fill="#3f8f5b"/><rect x="153" y="350" width="44" height="8" rx="3" fill="#2e6f45"/>
+    <path d="M168 372 q6 -8 12 0" stroke="#fff" stroke-width="3" fill="none"/>
+    <circle cx="36" cy="330" r="12" fill="#e5b98a"/><rect x="26" y="342" width="20" height="38" rx="8" fill="#4a79a8"/>
+  </g>
+  <!-- 2 ACOPIO -->
+  <g class="st" data-i="1" tabindex="0" role="button" aria-label="Etapa 2: acopio por pabellón" style="cursor:pointer">
+    <rect x="250" y="270" width="150" height="122" fill="rgba(0,0,0,0)"/>
+    <rect x="262" y="310" width="126" height="82" fill="#d8c6a0"/>
+    <path d="M254 312 L325 262 L396 312Z" fill="#8a4f33"/>
+    <rect x="300" y="346" width="50" height="46" fill="#6b4a33"/><rect x="304" y="350" width="42" height="42" fill="#7d5a40"/>
+    <g stroke="#6b4a33" stroke-width="3"><line x1="276" y1="324" x2="296" y2="324"/><line x1="276" y1="330" x2="296" y2="330"/><line x1="354" y1="324" x2="374" y2="324"/><line x1="354" y1="330" x2="374" y2="330"/></g>
+    <rect x="268" y="370" width="22" height="22" rx="3" fill="#3f8f5b"/><rect x="360" y="370" width="22" height="22" rx="3" fill="#3f8f5b"/>
+    <path d="M325 292 q-6 -10 0 -16 q6 6 0 16" fill="#fff" opacity=".0"/>
+  </g>
+  <!-- 3 PESAJE -->
+  <g class="st" data-i="2" tabindex="0" role="button" aria-label="Etapa 3: pesaje piloto" style="cursor:pointer">
+    <rect x="440" y="300" width="130" height="92" fill="rgba(0,0,0,0)"/>
+    <rect x="452" y="372" width="106" height="20" rx="4" fill="#707b82"/>
+    <rect x="462" y="362" width="86" height="12" rx="3" fill="#9aa5ac"/>
+    <rect x="496" y="318" width="18" height="46" fill="#5d686f"/>
+    <rect x="470" y="296" width="70" height="30" rx="5" fill="#26312c"/>
+    <text id="scaleTxt" x="505" y="317" text-anchor="middle" font-family="monospace" font-size="17" fill="#8cf0a8">0 kg</text>
+    <rect x="548" y="336" width="26" height="34" rx="3" fill="#fff6e5" stroke="#8a6a45" stroke-width="2"/><line x1="553" y1="346" x2="569" y2="346" stroke="#8a6a45"/><line x1="553" y1="353" x2="569" y2="353" stroke="#8a6a45"/><line x1="553" y1="360" x2="563" y2="360" stroke="#8a6a45"/>
+  </g>
+  <!-- 4 COMPOSTAJE -->
+  <g class="st" data-i="3" tabindex="0" role="button" aria-label="Etapa 4: compostaje y lombricultivo" style="cursor:pointer">
+    <rect x="600" y="270" width="190" height="122" fill="rgba(0,0,0,0)"/>
+    <path d="M606 392 L626 340 L690 340 L710 392Z" fill="#6a4b2e"/>
+    <path d="M606 392 L626 340 L650 340 L650 392Z" fill="#7a5835" opacity=".7"/>
+    <g id="pileA"><path d="M606 392 L626 340 L690 340 L710 392Z" fill="#5a3f27"/></g>
+    <path d="M700 392 L718 352 L772 352 L790 392Z" fill="#74533a"/>
+    <path d="M626 340 Q658 318 690 340Z" fill="#7b5a3c"/>
+    <rect x="720" y="360" width="64" height="32" rx="4" fill="#9b6f45"/><rect x="720" y="360" width="64" height="7" fill="#7f5934"/>
+    <g fill="#d98a8a"><path d="M732 378 q6 -6 12 0 q-6 5 -12 0Z"/><path d="M750 382 q6 -6 12 0 q-6 5 -12 0Z"/></g>
+    <g id="steam" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8">
+      <path d="M640 330 q-8 -14 0 -26 q8 -12 0 -24"><animate attributeName="opacity" values="0;.9;0" dur="3s" repeatCount="indefinite"/></path>
+      <path d="M668 326 q-8 -14 0 -26 q8 -12 0 -24"><animate attributeName="opacity" values="0;.9;0" dur="3s" begin="1s" repeatCount="indefinite"/></path>
+      <path d="M744 346 q-6 -10 0 -18 q6 -8 0 -16"><animate attributeName="opacity" values="0;.8;0" dur="3.4s" begin=".5s" repeatCount="indefinite"/></path>
+    </g>
+  </g>
+  <!-- 5 HUERTA -->
+  <g class="st" data-i="4" tabindex="0" role="button" aria-label="Etapa 5: retorno del abono a la huerta" style="cursor:pointer">
+    <rect x="810" y="290" width="180" height="102" fill="rgba(0,0,0,0)"/>
+    <rect x="812" y="368" width="176" height="24" rx="4" fill="#7a5638"/>
+    <g id="plants"></g>
+    <rect x="814" y="338" width="3" height="54" fill="#8a6a45"/><rect x="984" y="338" width="3" height="54" fill="#8a6a45"/>
+    <rect x="814" y="338" width="173" height="4" fill="#8a6a45"/>
+    <path d="M880 392 l-10 -36 l40 0 l-10 36Z" fill="#d9bf8f"/><text x="890" y="382" text-anchor="middle" font-size="11" font-weight="700" fill="#6b5330">ABONO</text>
+  </g>
+
+  <!-- route markers + labels -->
+  <g font-family="'Source Sans 3',sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="var(--ink)">
+    <text x="120" y="224">1 Puesto</text><text x="325" y="224">2 Acopio</text><text x="505" y="224">3 Pesaje</text><text x="700" y="224">4 Compostaje</text><text x="898" y="224">5 Huerta</text>
+  </g>
+  <g id="halo" fill="none" stroke="var(--accent2)" stroke-width="4" stroke-dasharray="8 6" opacity="0"><rect id="haloRect" x="0" y="0" width="10" height="10" rx="14"/></g>
+  <g id="parts"></g>
+</svg>
+<div class="bar">
+  <button id="play" type="button" aria-pressed="false">Reproducir</button>
+  <label for="speed">Velocidad <input id="speed" type="range" min="0.5" max="3" step="0.25" value="1"></label>
+  <div class="count" aria-live="off"><span>Separados <b id="c1">0</b> kg (ejemplo)</span><span>Abono <b id="c2">0</b> kg (ejemplo)</span></div>
+</div>
+</section>
+
+<style>
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:18px}
+@media (max-width:720px){.tabs{grid-template-columns:minmax(0,1fr)}}
+.tab{font:inherit;text-align:left;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;display:flex;gap:10px;align-items:center}
+.tab span.n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--accent);display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+.tab[aria-selected="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.tab[aria-selected="true"] span.n{background:var(--accent);color:var(--surface)}
+.panel{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px}
+@media (max-width:760px){.panel{grid-template-columns:minmax(0,1fr)}}
+.panel h2{font-size:1.5rem;margin-bottom:8px}
+.panel p{margin:0 0 10px}
+.panel h3{font-family:var(--body);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 4px}
+.care{background:var(--soft);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.care.pend{background:rgba(201,119,43,.14)}
+.care p{margin:0}
+</style>
+<nav class="tabs" role="tablist" aria-label="Etapas del prototipo" id="tabs"></nav>
+<section class="panel" id="panel" role="tabpanel" aria-live="polite"></section>
+</div>
+
+<script>
+(function(){
+  var S=[
+    {t:'Separación en el puesto',s:'Puesto',
+     que:'Cada comerciante aparta lo orgánico (cáscaras, hojas, frutas y verduras dañadas) en un recipiente verde con tapa, a su lado. Lo demás sigue su camino habitual.',
+     quien:'Cada comerciante, de forma voluntaria. Se capacita en su propio puesto, en pocos minutos y con pictogramas.',
+     cuidado:'Consentimiento informado y participación voluntaria. Nadie es señalado por cómo separa. El sistema parte de lo que ya hacen para no recargarlos en horas pico.',
+     falta:'Definir con ellos el tamaño del recipiente y el horario. Medir cuánto orgánico genera cada puesto.'},
+    {t:'Acopio por pabellón',s:'Acopio',
+     que:'Dos veces al día se lleva lo separado a un punto cerrado y ventilado dentro del pabellón. Tapas ajustadas evitan olores, lixiviados y plagas.',
+     quien:'Un operario de apoyo, con guantes y botas. Se coordina con la Gerencia de la Galería y con EMAS.',
+     cuidado:'No quitarle el sustento a recicladores ni a trabajadores del aseo: se dialoga con ellos antes de decidir quién recoge qué. Bioseguridad en el manejo.',
+     falta:'Ubicar el punto de acopio con la Gerencia. Sin agua ni drenaje internos en algunos pabellones, la limpieza es una restricción de diseño.'},
+    {t:'Pesaje piloto',s:'Pesaje',
+     que:'Cada pabellón pesa lo recogido y lo anota en una planilla sencilla. Durante unas semanas esto da la línea base real que hoy no existe.',
+     quien:'El equipo y un comerciante voluntario por pabellón. Los resultados se comparten con todos.',
+     cuidado:'Los datos se muestran por pabellón y no por persona, para que sirvan para aprender y no para vigilar.',
+     falta:'Este paso es justamente el que no se hizo en campo. Aquí se reemplazan los datos de ejemplo del simulador.'},
+    {t:'Compostaje y lombricultivo',s:'Compostaje',
+     que:'Los orgánicos limpios se mezclan con material seco (hojarasca, aserrín) y se arman pilas cubiertas. Una parte puede ir a un cajón de lombrices. En unos 60 días hay abono maduro.',
+     quien:'El operario del piloto, con apoyo técnico de la universidad o de una planta de bioprocesos existente.',
+     cuidado:'Control de olores, humedad y temperatura. El rechazo (lo mal separado) se maneja aparte y no entra a las pilas.',
+     falta:'Elegir el sitio de tratamiento con la Gerencia y EMAS. Analizar la calidad del compost antes de entregarlo.'},
+    {t:'Retorno del abono',s:'Huerta',
+     que:'El abono vuelve al territorio: huertas comunitarias de San José y productores cercanos. El ciclo cierra en la ciudad y no en el relleno.',
+     quien:'Las huertas y productores receptores, con acuerdos claros sobre cuánto reciben y para qué.',
+     cuidado:'Se prefiere el manejo comunitario del abono: en casos como el de Quito, vuelve mucho más a la comunidad cuando lo maneja ella misma.',
+     falta:'Contactar a las huertas y acordar el destino. Medir cuánto abono se produce y a dónde llega.'}
+  ];
+  var X=[120,325,505,700,898], BOX=[[30,250,196,146],[252,262,150,132],[440,290,136,106],[602,262,190,134],[808,286,186,110]];
+  var $=function(id){return document.getElementById(id)};
+  var cur=0;
+  var tabs=$('tabs');
+  S.forEach(function(s,i){
+    var b=document.createElement('button');b.className='tab';b.type='button';b.setAttribute('role','tab');b.id='tab'+i;
+    b.innerHTML='<span class="n">'+(i+1)+'</span><span>'+s.t+'</span>';
+    b.addEventListener('click',function(){sel(i)});
+    b.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'){sel((cur+1)%5);$('tab'+cur).focus()}
+      if(e.key==='ArrowLeft'){sel((cur+4)%5);$('tab'+cur).focus()}
+    });
+    tabs.appendChild(b);
+  });
+  function sel(i){
+    cur=i;
+    S.forEach(function(_,k){var t=$('tab'+k);t.setAttribute('aria-selected',k===i?'true':'false');t.tabIndex=k===i?0:-1});
+    var s=S[i];
+    $('panel').setAttribute('aria-labelledby','tab'+i);
+    $('panel').innerHTML='<div><h2>'+(i+1)+'. '+s.t+'</h2><h3>Qué pasa</h3><p>'+s.que+'</p><h3>Quién participa</h3><p>'+s.quien+'</p></div>'+
+      '<div><div class="care"><h3>Acción sin daño</h3><p>'+s.cuidado+'</p></div><div class="care pend"><h3>Por validar con los actores</h3><p>'+s.falta+'</p></div></div>';
+    var b=BOX[i],r=$('haloRect');
+    r.setAttribute('x',b[0]);r.setAttribute('y',b[1]);r.setAttribute('width',b[2]);r.setAttribute('height',b[3]);
+    $('halo').setAttribute('opacity','1');
+  }
+  document.querySelectorAll('.st').forEach(function(g){
+    var i=+g.getAttribute('data-i');
+    g.addEventListener('click',function(){sel(i)});
+    g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();sel(i)}});
+  });
+
+  /* plants */
+  var plants=$('plants'),pl=[];
+  for(var k=0;k<7;k++){
+    var g=document.createElementNS('http://www.w3.org/2000/svg','g');
+    g.setAttribute('transform','translate('+(830+k*24)+' 372) scale(.2)');
+    g.innerHTML='<line x1="0" y1="0" x2="0" y2="-34" stroke="#3f8f5b" stroke-width="4"/><ellipse cx="-9" cy="-26" rx="10" ry="5" fill="#5bb26f" transform="rotate(-30 -9 -26)"/><ellipse cx="9" cy="-32" rx="10" ry="5" fill="#5bb26f" transform="rotate(30 9 -32)"/><circle cx="0" cy="-40" r="6" fill="'+(k%2?'#e9573f':'#f2a33a')+'"/>';
+    plants.appendChild(g);pl.push(g);
+  }
+  var growth=0;
+  function setGrowth(v){growth=Math.min(1,v);pl.forEach(function(g,k){var s=.2+Math.max(0,Math.min(1,growth*7-k))*.8;g.setAttribute('transform','translate('+(830+k*24)+' 372) scale('+s.toFixed(2)+')')})}
+  setGrowth(0.15);
+
+  /* particles */
+  var parts=$('parts'),list=[],kg1=0,kg2=0,tAcc=0,last=0,run=false,id=null,pile=0;
+  var cols=['#e9573f','#f2a33a','#8cc25a','#5bb26f'];
+  var NS='http://www.w3.org/2000/svg';
+  function spawn(){
+    var c=document.createElementNS(NS,'g');
+    var col=cols[Math.floor(Math.random()*cols.length)];
+    c.innerHTML='<circle r="7" fill="'+col+'" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/>';
+    parts.appendChild(c);
+    list.push({el:c,x:160,weighed:false,done:false});
+  }
+  function frame(ts){
+    if(!run)return;
+    var dt=Math.min(.05,(ts-last)/1000);last=ts;
+    var sp=parseFloat($('speed').value);
+    tAcc+=dt*sp;
+    if(tAcc>1.1){tAcc=0;spawn()}
+    for(var i=list.length-1;i>=0;i--){
+      var p=list[i];
+      p.x+=dt*sp*110;
+      var y=410-Math.abs(Math.sin(p.x/22))*10;
+      if(p.x>505&&!p.weighed){p.weighed=true;kg1+=2;$('c1').textContent=kg1;$('scaleTxt').textContent=kg1+' kg'}
+      if(p.x>700&&!p.done){p.done=true;pile+=1;$('steam').setAttribute('opacity',Math.min(1,.5+pile/20))}
+      if(p.x>800){
+        kg2=Math.round(kg1*0.3*10)/10;$('c2').textContent=kg2;
+        setGrowth(.15+kg2/18);
+        parts.removeChild(p.el);list.splice(i,1);continue;
+      }
+      var sc=p.x>700?Math.max(0,1-(p.x-700)/100):1;
+      p.el.setAttribute('transform','translate('+p.x+' '+y+') scale('+sc+')');
+    }
+    id=requestAnimationFrame(frame);
+  }
+  function toggle(){
+    run=!run;
+    $('play').textContent=run?'Pausar':'Reproducir';
+    $('play').setAttribute('aria-pressed',run?'true':'false');
+    if(run){last=performance.now();id=requestAnimationFrame(frame)}else cancelAnimationFrame(id);
+  }
+  $('play').addEventListener('click',toggle);
+  sel(0);
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce){setTimeout(function(){if(!run)toggle()},600)}
+})();
+</script>
+</body>
+</html>
